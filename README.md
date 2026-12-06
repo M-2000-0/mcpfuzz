@@ -5,8 +5,12 @@ Black-box protocol fuzzer for MCP servers.
 Static scanners read your source. They cannot tell you what the process does when a client sends a truncated frame, a 256 KB argument, or 300 notifications in a row. `mcpfuzz` launches the server, speaks raw JSON-RPC to it over stdio, and reports crashes, hangs, malformed responses, wrong error codes, and leaked internals.
 
 ```bash
-npx mcpfuzz run -- node server.js
+git clone https://github.com/M-2000-0/mcpfuzz
+cd mcpfuzz
+node bin/mcpfuzz.js run -- node examples/robust-server.js
 ```
+
+The package itself has no dependencies; `npx mcpfuzz` will work once the name is published to npm. Until then, clone and run from source, or link it: `npm link` exposes `mcpfuzz` on your PATH.
 
 ```
 mcpfuzz 0.1.0 · sloppy-fixture 1.0.0
