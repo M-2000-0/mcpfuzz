@@ -1,0 +1,40 @@
+{
+  "name": "mcpfuzz",
+  "version": "0.1.0",
+  "description": "Black-box protocol fuzzer for MCP servers. Finds crashes, hangs, and malformed responses that static checks cannot see.",
+  "type": "module",
+  "bin": {
+    "mcpfuzz": "bin/mcpfuzz.js"
+  },
+  "exports": {
+    ".": "./src/run.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=1 test/corpus.test.js test/run.test.js test/cli.test.js",
+    "demo": "node bin/mcpfuzz.js run -- node examples/robust-server.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "mcp",
+    "fuzzing",
+    "security",
+    "testing",
+    "json-rpc",
+    "agents"
+  ],
+  "author": "Patricio Zambrano",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/M-2000-0/mcpfuzz.git"
+  },
+  "homepage": "https://github.com/M-2000-0/mcpfuzz"
+}
