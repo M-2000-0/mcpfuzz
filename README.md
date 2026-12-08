@@ -12,6 +12,8 @@ node bin/mcpfuzz.js run -- node examples/robust-server.js
 
 The package itself has no dependencies; `npx mcpfuzz` will work once the name is published to npm. Until then, clone and run from source, or link it: `npm link` exposes `mcpfuzz` on your PATH.
 
+Live replay of the three fixture runs: **https://m-2000-0.github.io/mcpfuzz/**
+
 ```
 mcpfuzz 0.1.0 · sloppy-fixture 1.0.0
 13 cases · 13 completed · 3 finding(s)
@@ -54,6 +56,8 @@ Exit codes: `0` clean, `1` usage error, `2` findings at or above `--fail-on`.
 
 The server command runs exactly as written. Nothing is installed and no network calls are made by the tool itself.
 
+`--timeout` bounds how long a single corpus message may take to be answered. The `initialize` handshake gets an extra five seconds of headroom on top of it, so a slow cold start (for example `npx` resolving a package) is not misreported as a hang.
+
 ### CI
 
 ```yaml
@@ -91,13 +95,13 @@ Responses are matched by request id, so a server that answers `notifications/ini
 | `FUZZ003` | medium | malformed or non-envelope response |
 | `FUZZ004` | medium | wrong error code, or a result where an error is required |
 | `FUZZ005` | low | error payload leaks a stack trace or absolute path |
-| `FUZZ006` | high | handshake failed |
+| `FUZZ006` | high | handshake failed, or the server process could not be started |
 
 `mcpfuzz explain FUZZ002` prints the full description.
 
 ## Fixtures
 
-Three servers under `examples/` are deliberately broken in different ways, and the test suite runs against all of them:
+Four servers under `examples/` are deliberately broken in different ways, and the test suite runs against all of them:
 
 ```bash
 node bin/mcpfuzz.js run -- node examples/robust-server.js   # 0 findings, exit 0
@@ -126,7 +130,7 @@ Pair it with [agentvet](https://github.com/M-2000-0/agentvet): agentvet reads th
 ## Development
 
 ```bash
-npm test          # 29 tests, including four live fixtures
+npm test          # 31 tests, including four live fixtures
 npm run demo      # fuzz the robust fixture
 ```
 
